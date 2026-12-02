@@ -36,13 +36,12 @@ section::before { content: ''; position: absolute; inset: 32px; border: 2px dash
 .cover p { font: italic 52px/1.2 var(--serif); margin: 50px auto 0; max-width: 960px; }
 .byline { display: inline-block; margin-top: 75px; padding-top: 22px; border-top: 1px solid; font-size: 29px; }
 .cmd { color: var(--orange); }
-.share { background: var(--orange); }
+.share { --slide-background: #ebebeb; background: var(--slide-background); }
 a { color: inherit; text-underline-offset: .15em; }
 nav { position: absolute; bottom: 52px; right: 100px; display: flex; gap: 18px; align-items: center; color: var(--ink); font: 24px var(--mono); }
 nav button { font: 32px var(--sans); color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 50%; width: 70px; height: 70px; cursor: pointer; }
 nav button:disabled { opacity: .35; cursor: default; }
 
-.credit { position: absolute; left: 128px; bottom: 79px; font: italic 24px var(--serif); }
 .label { font: 28px var(--serif); font-style: italic; }
 .label::after { content: ''; display: inline-block; width: 92px; border-top: 3px solid var(--orange); margin: 0 0 8px 20px; }
 .cover, .share { --rule: var(--ink); }
@@ -87,36 +86,37 @@ nav button:disabled { opacity: .35; cursor: default; }
 .clip-source { border-top: 2px solid var(--ink); padding-top: 12px;
   font: 700 18px var(--sans); letter-spacing: .5px; text-transform: uppercase; }
 .clip-byline { margin-top: 4px; font: 20px Georgia, serif; color: var(--muted); }
-.headline-advance { position: absolute; inset: 0; background: transparent; border: 0; cursor: pointer; }
-.headline-advance:focus-visible { outline: 3px solid var(--ink); outline-offset: -12px; }
 
 /* Before and after flip cards */
 .flip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; perspective: 2200px; }
-.flip-card { display: grid; height: 370px; transform-style: preserve-3d; transition: transform .7s ease; }
-.flip-grid.is-flipped .flip-card { transform: rotateY(180deg); }
-.flip-grid .flip-card:nth-child(2) { transition-delay: .12s; }
-.flip-grid .flip-card:nth-child(3) { transition-delay: .24s; }
+.flip-card { display: grid; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; height: 370px; transform-style: preserve-3d; transition: transform .7s ease; }
+.flip-card[aria-pressed="true"] { transform: rotateY(180deg); }
 .flip-face { grid-area: 1 / 1; padding: 44px 36px; display: flex; flex-direction: column; justify-content: center;
   gap: 22px; border: 1px solid var(--rule); background: var(--paper); backface-visibility: hidden; }
 .flip-face.back { transform: rotateY(180deg); background: var(--orange); border-color: var(--ink); }
-.flip-face span { font: 22px var(--mono); text-transform: uppercase; }
+.flip-face > span:first-child { font: 22px var(--mono); text-transform: uppercase; }
 .flip-face strong { font: 51px/1.03 var(--serif); }
-.flip-face p { font-size: 27px; }
-.slide-action { margin-top: 30px; color: var(--ink); background: transparent; border: 1px solid currentColor;
-  padding: 13px 22px; font: 23px var(--mono); cursor: pointer; }
+.flip-face .description { font-size: 27px; }
+.flip-card:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
 
 /* Connected process lanes */
 #share h2 { margin: 38px 0 30px; font-size: 83px; }
 .process { list-style: none; padding: 0; margin: 0; width: 100%; }
 .process li { display: grid; grid-template-columns: 185px 1fr; align-items: center; position: relative; min-height: 106px; }
 .process li + li { border-top: 1px solid color-mix(in srgb, var(--ink) 38%, transparent); }
-.process li + li::before { content: '↓'; position: absolute; left: 26px; top: -16px; background: var(--orange); font: 25px var(--sans); }
+.process li + li::before { content: '↓'; position: absolute; left: 26px; top: -16px; background: var(--slide-background); font: 25px var(--sans); }
 .process-role { font: 700 23px var(--mono); text-transform: uppercase; }
 .process li ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 52px; }
 .process li ol li { display: grid; grid-template-columns: none; min-height: 0; border: 1px solid var(--ink); border-radius: 36px;
-  background: var(--paper); padding: 15px 24px; font: 28px var(--serif); text-align: center; }
+  --pill-fill: #d4d4d4;
+  --pill-edge: #888;
+  background-color: var(--pill-fill);
+  background-image: linear-gradient(to bottom, #ffffff66, transparent 50%, #0000000c);
+  box-shadow: inset 0 1px 1px #ffffffb3, 0 3px 0 var(--pill-edge), 0 5px 7px #40220c33;
+  padding: 15px 24px; font: 28px var(--serif); text-align: center; }
+.process li ol li:hover { --pill-fill: var(--orange); --pill-edge: #a6501e; }
 .process li ol li + li::before { content: '→'; top: 13px; left: -40px; background: transparent; }
-.process li ol .human { background: transparent; border-style: dashed; }
+.process li ol .human { border-style: dashed; }
 .publish-command { border-top: 1px solid var(--ink); margin-top: 25px; padding-top: 26px; font: 29px var(--mono); }
 .share-links { margin-top: 16px; font-size: 26px; }
 @media (prefers-reduced-motion: reduce) { .flip-grid .flip-card { transition: none; } }
@@ -139,11 +139,10 @@ nav button:disabled { opacity: .35; cursor: default; }
   </article>
   <article class="newspaper" hidden>
     <header class="clip-masthead"><span>The Podium Post</span><time datetime="2026-12-02">December 2, 2026</time></header>
-    <blockquote>“PowerPoint is finished. These slides are tremendous.”</blockquote>
-    <div class="clip-source">Quote from “A Tremendous Day for Slides”</div>
-    <div class="clip-byline">Max Banner, opinion columnist</div>
+    <blockquote>“They call it PowerPoint. Where’s the power? One link, folks. Tremendous.”</blockquote>
+    <div class="clip-source">From “The Art of the Deck”</div>
+    <div class="clip-byline">Donald J. SlideTrump, parody columnist</div>
   </article>
-  <button type="button" class="headline-advance" id="next-headline" aria-label="Cycle newspaper clippings"></button>
 </div>
 </section>
 <section id="terminal" hidden>
@@ -171,20 +170,19 @@ nav button:disabled { opacity: .35; cursor: default; }
 <section id="revision" hidden><div class="label">The revision</div>
 <h2>What changes with the skill</h2>
 <div class="flip-grid" id="revision-cards">
-  <div class="flip-card">
-    <div class="flip-face front"><span>Brand</span><strong>Restate the style</strong><p>Describe the palette and type every time you start a deck.</p></div>
-    <div class="flip-face back" aria-hidden="true"><span>Brand</span><strong>Reuse the theme</strong><p>Keep the palette and type in one theme block.</p></div>
-  </div>
-  <div class="flip-card">
-    <div class="flip-face front"><span>Revision</span><strong>Repair navigation</strong><p>Check slide numbers and links after inserting a slide.</p></div>
-    <div class="flip-face back" aria-hidden="true"><span>Revision</span><strong>Edit the content</strong><p>Add a slide and let the template regenerate navigation.</p></div>
-  </div>
-  <div class="flip-card">
-    <div class="flip-face front"><span>Sharing</span><strong>Send a file</strong><p>Ask everyone to download and open the latest version.</p></div>
-    <div class="flip-face back" aria-hidden="true"><span>Sharing</span><strong>Share a slide link</strong><p>Publish the deck and send the URL for the slide you mean.</p></div>
-  </div>
+  <button type="button" class="flip-card" aria-pressed="false">
+    <span class="flip-face front"><span>Brand</span><strong>Restate the style</strong><span class="description">Describe the palette and type every time you start a deck.</span></span>
+    <span class="flip-face back" aria-hidden="true"><span>Brand</span><strong>Reuse the theme</strong><span class="description">Keep the palette and type in one theme block.</span></span>
+  </button>
+  <button type="button" class="flip-card" aria-pressed="false">
+    <span class="flip-face front"><span>Revision</span><strong>Repair navigation</strong><span class="description">Check slide numbers and links after inserting a slide.</span></span>
+    <span class="flip-face back" aria-hidden="true"><span>Revision</span><strong>Edit the content</strong><span class="description">Add a slide and let the template regenerate navigation.</span></span>
+  </button>
+  <button type="button" class="flip-card" aria-pressed="false">
+    <span class="flip-face front"><span>Sharing</span><strong>Send a file</strong><span class="description">Ask everyone to download and open the latest version.</span></span>
+    <span class="flip-face back" aria-hidden="true"><span>Sharing</span><strong>Share a slide link</strong><span class="description">Publish the deck and send the URL for the slide you mean.</span></span>
+  </button>
 </div>
-<button type="button" class="slide-action" id="flip" aria-controls="revision-cards" aria-pressed="false">↻ Flip all three cards</button>
 </section>
 <section class="share" id="share" hidden><div class="label">Publishing</div>
 <h2>How a brief becomes a shareable deck</h2>
@@ -196,7 +194,6 @@ nav button:disabled { opacity: .35; cursor: default; }
 <p class="publish-command">/html-slides publish index.html to GitHub Pages</p>
 <p class="share-links">Dashed steps are led by the presenter. <a href="#terminal">Open the terminal demo</a>.</p>
 </section>
-<div class="credit">Independent design study · Manshu Verma</div>
 <nav aria-label="Slide navigation"><button id="prev" aria-label="Previous slide">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">→</button></nav>
 </main>
 <script>
@@ -245,23 +242,21 @@ function playDemo() {
 }
 document.getElementById('replay').onclick = playDemo;
 const headlinePanels = [...document.querySelectorAll('.newspaper')];
-const nextHeadline = document.getElementById('next-headline');
-let headlineIndex = 0;
-nextHeadline.addEventListener('click', () => {
-  headlineIndex = (headlineIndex + 1) % headlinePanels.length;
-  headlinePanels.forEach((panel, index) => { panel.hidden = index !== headlineIndex; });
-});
-const flip = document.getElementById('flip');
-const cards = document.getElementById('revision-cards');
-flip.addEventListener('click', () => {
-  const flipped = cards.classList.toggle('is-flipped');
-  flip.setAttribute('aria-pressed', flipped);
-  cards.querySelectorAll('.front').forEach(face => face.setAttribute('aria-hidden', flipped));
-  cards.querySelectorAll('.back').forEach(face => face.setAttribute('aria-hidden', !flipped));
+const secondHeadline = 'brief-2';
+document.querySelectorAll('.flip-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const flipped = card.getAttribute('aria-pressed') !== 'true';
+    card.setAttribute('aria-pressed', flipped);
+    card.querySelector('.front').setAttribute('aria-hidden', flipped);
+    card.querySelector('.back').setAttribute('aria-hidden', !flipped);
+  });
 });
 let current = 0;
 function render() {
-  current = Math.max(0, slides.findIndex(slide => slide.id === location.hash.slice(1)));
+  const fragment = location.hash.slice(1);
+  const slideId = fragment === secondHeadline ? 'brief' : fragment;
+  current = Math.max(0, slides.findIndex(slide => slide.id === slideId));
+  headlinePanels.forEach((panel, index) => { panel.hidden = index !== Number(fragment === secondHeadline); });
   slides.forEach((slide, index) => { slide.hidden = index !== current; });
   clearTimeout(demoTimer);
   if (slides[current].id === 'terminal') playDemo();
@@ -270,12 +265,24 @@ function render() {
   document.getElementById('count').textContent = (current + 1) + ' / ' + slides.length;
 }
 function move(offset) {
+  if (slides[current].id === 'brief') {
+    const onSecond = location.hash.slice(1) === secondHeadline;
+    if ((!onSecond && offset === 1) || (onSecond && offset === -1)) {
+      location.hash = onSecond ? 'brief' : secondHeadline;
+      return;
+    }
+  }
   const slide = slides[current + offset];
-  if (slide) location.hash = slide.id;
+  if (slide) location.hash = slide.id === 'brief' && offset < 0 ? secondHeadline : slide.id;
 }
 function fit() {
   document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080));
 }
+document.querySelector('main').addEventListener('click', event => {
+  if (event.target.closest('button, a, nav') || window.getSelection()?.toString()) return;
+  const bounds = slides[current].getBoundingClientRect();
+  move(event.clientX < bounds.left + bounds.width / 2 ? -1 : 1);
+});
 prev.onclick = () => move(-1);
 next.onclick = () => move(1);
 addEventListener('keydown', event => {
