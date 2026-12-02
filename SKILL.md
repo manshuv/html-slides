@@ -28,9 +28,41 @@ Files in this skill:
 4. **Scaffold.** Copy the templates into a new deck folder and paste the
    brand's theme block over the one in each file.
 5. **Build one slide at a time**, starting from the closest template and
-   the patterns in `references/components.md`.
+   the patterns in `references/components.md`. For a terminal walkthrough,
+   use the animated terminal recipe below.
 6. **Update navigation** whenever slides are added, removed, or moved.
 7. **Verify in a real browser** (see Verify), then run the Checklist.
+
+## Animated terminal slide
+
+Use this for a simulated command-line or coding-agent demo that runs
+inside the deck. Start from the `#terminal` slide in the workshop's
+`index.html`. It includes the layout, styling, and replay logic.
+
+1. **Keep the explanation on the left.** Use a short heading, a sentence
+   explaining what to watch, and a **Replay demo** button. Put the terminal
+   on the right, with a desktop-style title bar, window dots, a working
+   directory, and a dark monospace console. Use the deck's theme tokens
+   for the frame, accent, and text. Reserve space for the longest output
+   so the window and controls stay in place during playback.
+2. **Play the simulated session in order.** Reveal the prompt character by
+   character beside a cursor. Pause briefly as if the presenter pressed
+   Enter, then show a spinner and cycle through two or three short status
+   messages. Stop the spinner and show a specific result. In the workshop,
+   “Make a presentation for me.” becomes “Outlining five slides…”,
+   “Applying the Hermès theme…”, “Writing index.html…”, and a final
+   confirmation that five slides are ready. Substitute the user's actual
+   prompt, steps, and result. Keep the demo self-contained with inline
+   CSS and JavaScript.
+3. **Tie playback to the slide.** Start on entry, including when a direct
+   link opens the slide. Cancel pending timers on exit and before replay.
+   Reset the cursor, prompt, spinner, and result when starting again.
+   With reduced motion enabled, show the completed transcript immediately.
+   Keep keyboard navigation available throughout.
+4. **Verify the complete sequence in a browser.** Open the slide directly,
+   watch the prompt, spinner, and result, then replay and navigate away
+   mid-run. Return and check that playback starts cleanly. Make sure the
+   longest line and presentation controls fit at laptop size.
 
 ## Formats
 
@@ -134,6 +166,15 @@ browser console. An empty array means nothing spills off the canvas.
 
 If a headless browser such as Playwright is available, screenshot every
 slide at both sizes and look at the images before calling the deck done.
+
+## Publish command
+
+When invoked as `/html-slides publish <deck-path>` or asked to publish and share a deck, use the named deck as the existing presentation. Accept a slide title or fragment as an optional deep-link target.
+
+1. Resolve the deck entry file, its assets, and the destination GitHub repository from the request and Git remote. Check which files are already committed. Commit and push the requested changes, preserving unrelated work.
+2. Check the repository’s Pages settings. Use the existing publishing branch, folder, or deployment workflow. For a new Pages site, select a branch and source folder containing the intended public files. If this would expose unrelated private material, use a dedicated publication folder or ask for the destination.
+3. Wait for the deployment containing the deck to succeed. Resolve the site’s actual Pages URL (including a custom domain if configured) and append the entry file’s path relative to the published folder. For an index.html, the directory URL also works.
+4. Open the resulting URL as a viewer. Verify that it renders the expected deck, that navigation works, and that a requested slide link opens at that slide after reload. For single-file decks use their actual hash convention; for multi-file decks use the slide file URL. Return the verified presentation link. Report any deployment or access blocker if the URL is unavailable.
 
 ## Sharing and hosting
 
