@@ -29,7 +29,8 @@ Files in this skill:
    brand's theme block over the one in each file.
 5. **Build one slide at a time**, starting from the closest template and
    the patterns in `references/components.md`. For a terminal walkthrough,
-   use the animated terminal recipe below.
+   use the animated terminal recipe below. For a newspaper headline,
+   use the newspaper clipping recipe.
 6. **Update navigation** whenever slides are added, removed, or moved.
 7. **Verify in a real browser** (see Verify), then run the Checklist.
 
@@ -63,6 +64,29 @@ inside the deck. Start from the `#terminal` slide in the workshop's
    watch the prompt, spinner, and result, then replay and navigate away
    mid-run. Return and check that playback starts cleanly. Make sure the
    longest line and presentation controls fit at laptop size.
+
+## Newspaper headline slide
+
+When asked for a newspaper headline or press-clipping slide, start from
+the [workshop example](index.html#brief). Give the clipping the slide
+to itself and draw its ink and paper colors from the deck theme.
+
+- Set a thick dark rule above the masthead. Put the publication name on
+  the left and the date on the right, aligned on their baselines. Add a
+  thin rule underneath.
+- Make the headline or quote the largest element. Use bold, left-aligned
+  serif type with enough space for a natural two- or three-line wrap.
+  Below another thin rule, set the article credit and a smaller byline.
+  Use “Quote from” for a quotation and “Article headline” for a title.
+  Preserve supplied attribution. Use fictional publications and bylines
+  when the user asks for a mock clipping.
+- For multiple stories, show one clipping at a time in a fixed area.
+  Clicking or tapping the clipping advances to the next and wraps to the
+  first. Use a native button with an accessible name and visible keyboard
+  focus so Enter and Space work too. Keep slide navigation independent.
+  For a single story, display the clipping without an advance control.
+- Check the longest quote and both masthead fields at laptop size.
+  Cycle through every panel, including the wrap back to the beginning.
 
 ## Formats
 
