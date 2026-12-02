@@ -88,6 +88,41 @@ to itself and draw its ink and paper colors from the deck theme.
 - Check the longest quote and both masthead fields at laptop size.
   Cycle through every panel, including the wrap back to the beginning.
 
+## Raised process pills
+
+For a workflow diagram, use an ordered list for each phase and give each
+step a short verb phrase. In the [workshop process diagram](index.html#share),
+each row reads left to right. Arrows sit in the gaps between pills, and
+dashed outlines identify presenter-led steps.
+
+- Use a light gray slide background and a slightly darker gray pill fill.
+  Round the ends, add a subtle top-to-bottom gradient, and layer an inset
+  highlight over a short bottom shadow to give the pill depth with CSS.
+- On `:hover`, change just that pill to the theme accent (workshop orange)
+  and darken its lower edge. Keep the label, size, and connectors steady.
+  Make every step readable at rest so the diagram also works on touchscreens.
+
+## Click-to-flip cards
+
+For paired ideas such as before and after, make the entire card a native
+`<button type="button">`. Give each card its own state. The
+[workshop comparison slide](index.html#revision) has three cards that the
+presenter can reveal in any order.
+
+- Stack both faces in one grid cell sized for the longer text. Rotate the
+  back face by 180 degrees, hide each face’s reverse side with
+  `backface-visibility: hidden`, and use `transform-style: preserve-3d`
+  on the rotating card.
+- On the card’s native click event, toggle its `aria-pressed` state and
+  use that state to rotate the card. Set `aria-hidden="true"` on the
+  concealed face and `false` on the revealed face. A second activation
+  returns that card to its front.
+- Let the same button handle tap, Enter, and Space. Keep its focus ring
+  visible and remove the transition for reduced motion. In the deck’s
+  click-to-navigate handler, ignore events whose target is inside a button.
+- Flip two cards, then turn just the first one back. Check that the second
+  stays flipped, the slide stays put, and the deck’s arrow keys still work.
+
 ## Formats
 
 Multi-file (default):
