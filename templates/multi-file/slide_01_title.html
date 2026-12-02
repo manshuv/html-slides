@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deck Title | Title</title>
+<style>
+/* THEME START: swap this block to rebrand (see brand.md) */
+:root {
+    --bg:         #0E1726;
+    --bg-glow:    #1B3A5C;
+    --text:       #FFFFFF;
+    --text-muted: #C3CCD8;
+    --accent:     #5EEAD4;
+    --accent-2:   #93C5FD;
+    --accent-3:   #FCD34D;
+    --font:       'Helvetica Neue', Arial, sans-serif;
+}
+/* THEME END */
+
+/* Derived from the theme. No brand values below this line. */
+:root {
+    --surface: color-mix(in srgb, var(--text) 4%, transparent);
+    --line:    color-mix(in srgb, var(--accent) 22%, transparent);
+    --tint:    color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body { font-family: var(--font); color: var(--text); }
+
+/* 1920x1080 canvas, centered, scaled to fit by the script below */
+.slide-container {
+    position: absolute; left: 50%; top: 50%;
+    width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--scale, 1));
+    display: flex; flex-direction: column;
+    padding: 64px 100px 72px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 60% 70% at 100% 80%,
+            var(--bg-glow) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 90% at 85% 50%,
+            var(--bg-glow) 0%, transparent 60%),
+        var(--bg);
+}
+.slide-container::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle,
+        color-mix(in srgb, var(--accent) 6%, transparent) 1px,
+        transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+}
+.eyebrow, .main-content, .bottom-bar { position: relative; z-index: 1; }
+
+.eyebrow {
+    font-size: 15px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--text-muted);
+}
+.main-content {
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: center;
+}
+.accent { color: var(--accent); }
+
+/* Title slide */
+.title { font-size: 108px; font-weight: 800; line-height: 1.05; }
+.title > span { display: block; }
+.subtitle {
+    font-size: 26px; line-height: 1.5; color: var(--text-muted);
+    margin-top: 32px; max-width: 900px;
+}
+.divider {
+    width: 56px; height: 4px; border-radius: 2px;
+    background: var(--accent); margin-top: 36px;
+}
+.author { display: flex; align-items: center; gap: 16px; }
+.avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    font-size: 20px; font-weight: 800; color: var(--bg);
+}
+.author-name { font-size: 18px; font-weight: 700; }
+.author-role { font-size: 15px; color: var(--text-muted); }
+
+/* Dot navigation */
+.slide-dots {
+    position: absolute; right: 48px; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 18px; z-index: 20;
+}
+.dot {
+    display: block; width: 10px; height: 10px; border-radius: 50%;
+    background: color-mix(in srgb, var(--text) 22%, transparent);
+    transition: background .2s, transform .2s;
+}
+.dot:hover {
+    background: color-mix(in srgb, var(--accent) 55%, transparent);
+    transform: scale(1.35);
+}
+.dot.active {
+    background: var(--accent);
+    width: 12px; height: 12px; margin-left: -1px;
+}
+
+/* Bottom bar */
+.bottom-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 20px;
+}
+.bottom-right { display: flex; align-items: center; gap: 16px; }
+.nav-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 22px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--line);
+    font: 600 15px var(--font); color: var(--text-muted);
+    text-decoration: none; cursor: pointer; transition: all .2s;
+}
+.nav-btn:hover {
+    background: var(--tint); border-color: var(--accent);
+    color: var(--accent);
+}
+.footer-text { font-size: 12px; color: var(--text-muted); opacity: .5; }
+.slide-num {
+    font-size: 14px; font-weight: 700; letter-spacing: 1px;
+    color: var(--text-muted); opacity: .55;
+}
+
+/* Entrance animations: add a class, set the delay with --d */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: none; }
+}
+.a-fade, .a-up {
+    opacity: 0;
+    animation: fadeIn .6s ease-out var(--d, 0s) forwards;
+}
+.a-up { animation-name: slideUp; animation-duration: .7s; }
+</style>
+</head>
+<body>
+<div class="slide-container">
+
+    <!-- Same block in every slide. It drives all navigation. -->
+    <nav class="slide-dots">
+        <a class="dot" href="slide_01_title.html" title="Title"></a>
+        <a class="dot" href="slide_02_content.html" title="Content"></a>
+    </nav>
+
+    <div class="eyebrow a-fade" style="--d:.1s">
+        Deck Name &nbsp;&nbsp;|&nbsp;&nbsp; Event &nbsp;&nbsp;|&nbsp;&nbsp;
+        <span data-year></span>
+    </div>
+
+    <div class="main-content">
+        <h1 class="title">
+            <span class="accent a-up" style="--d:.25s">Your big idea</span>
+            <span class="a-up" style="--d:.4s">in two lines.</span>
+        </h1>
+        <p class="subtitle a-fade" style="--d:.6s">
+            One sentence on what the audience will walk away with.
+        </p>
+        <div class="divider a-fade" style="--d:.75s"></div>
+    </div>
+
+    <div class="bottom-bar a-fade" style="--d:1s">
+        <div class="author">
+            <div class="avatar">YN</div>
+            <div>
+                <div class="author-name">Your Name</div>
+                <div class="author-role">Your Role</div>
+            </div>
+        </div>
+        <span class="footer-text">
+            &copy; <span data-year></span> Your Company. All rights reserved.
+        </span>
+        <div class="bottom-right">
+            <span class="slide-num"></span>
+            <a class="nav-btn" data-nav="next" href="#">Next &#8594;</a>
+        </div>
+    </div>
+
+</div>
+<script>
+(function () {
+    // Scale the 1920x1080 canvas to fit any window.
+    function fit() {
+        const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+        document.documentElement.style.setProperty('--scale', s);
+    }
+    addEventListener('resize', fit);
+    fit();
+
+    // Footer year, never hardcoded.
+    document.querySelectorAll('[data-year]').forEach(el => {
+        el.textContent = new Date().getFullYear();
+    });
+
+    // Everything below is derived from the .slide-dots list.
+    const dots = [...document.querySelectorAll('.slide-dots .dot')];
+    const here = decodeURIComponent(location.pathname.split('/').pop());
+    const i = dots.findIndex(d => d.getAttribute('href') === here);
+    if (i === -1) {
+        console.warn('Add ' + here + ' to the .slide-dots block.');
+        return;
+    }
+    const last = i === dots.length - 1;
+    const pad = n => String(n).padStart(2, '0');
+    const prev = i > 0 ? dots[i - 1].href : 'index.html';
+    const next = last ? dots[0].href : dots[i + 1].href;
+
+    dots[i].classList.add('active');
+    document.querySelectorAll('[data-nav="prev"]').forEach(a => {
+        a.href = prev;
+    });
+    document.querySelectorAll('[data-nav="next"]').forEach(a => {
+        a.href = next;
+        if (last) a.innerHTML = '&#8634; Start';
+    });
+    const num = document.querySelector('.slide-num');
+    if (num) num.textContent = pad(i + 1) + ' / ' + pad(dots.length);
+
+    // Arrow keys, plus PageDown and PageUp for presentation clickers.
+    addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+            location.href = next;
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            location.href = prev;
+        }
+    });
+})();
+</script>
+</body>
+</html>

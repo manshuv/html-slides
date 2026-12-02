@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make one HTML slide with AI</title>
+<style>
+/* THEME START */
+:root {
+  --paper: #faf4e9;
+  --ink: #32251c;
+  --orange: #f18137;
+  --rule: #ad9984;
+  --display: 'Baskerville', 'Times New Roman', serif;
+  --body: 'Helvetica Neue', Arial, sans-serif;
+}
+/* THEME END */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--ink); font-family: var(--body); }
+.slide-container {
+  position: absolute; inset: 50% auto auto 50%;
+  width: 1920px; height: 1080px; padding: 82px 100px;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  background: var(--paper); overflow: hidden;
+}
+header { display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-bottom: 22px; }
+header span, h2 { font-size: 21px; font-weight: 500; letter-spacing: 2px; }
+header i { font: italic 26px var(--display); }
+h1 { font: 100px/1.1 var(--display); letter-spacing: -3px; margin: 66px 0 60px; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+aside { background: var(--orange); padding: 46px 50px 54px; position: relative; }
+aside::before { content: ''; position: absolute; inset: 12px; border: 1px dashed var(--ink); pointer-events: none; }
+h2 { margin: 0 0 38px; text-transform: uppercase; }
+blockquote { margin: 0; font: 44px/1.22 var(--display); }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: steps; }
+li { position: relative; padding: 24px 0 24px 70px; border-top: 1px solid var(--rule); counter-increment: steps; }
+li::before { content: counter(steps, decimal-leading-zero); position: absolute; left: 0; top: 32px; font: italic 27px var(--display); }
+h3 { margin: 0 0 9px; font: 42px/1.1 var(--display); }
+p { margin: 0; font: 28px/1.34 var(--body); }
+</style>
+</head>
+<body>
+<main class="slide-container">
+  <header><span>HTML SLIDES</span><i>Hermès-inspired design study</i></header>
+  <h1>Make one HTML slide with AI</h1>
+  <div class="columns">
+    <aside aria-labelledby="prompt">
+      <h2 id="prompt">Try this prompt</h2>
+      <blockquote>“Use the html-slides skill to teach a first-time presenter how to make one slide with AI. Show this prompt and three steps. Use Hermès-inspired orange, cream paper and serif type. Save one offline file called slide.html.”</blockquote>
+    </aside>
+    <ol>
+      <li><h3>Give the AI a brief</h3><p>Paste the prompt into your coding agent. Swap in your own audience, topic and visual style.</p></li>
+      <li><h3>Open the slide</h3><p>Double-click slide.html. Check that the headline reads at a glance and the last line fits.</p></li>
+      <li><h3>Ask for one edit</h3><p>Try “Shorten the headline to five words.” Refresh the file to see the change, then present it full screen.</p></li>
+    </ol>
+  </div>
+</main>
+<script>
+function fitSlide() {
+  const scale = Math.min(innerWidth / 1920, innerHeight / 1080);
+  document.documentElement.style.setProperty('--scale', scale);
+}
+fitSlide();
+window.addEventListener('resize', fitSlide);
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deck Title</title>
+<style>
+/* THEME START: swap this block to rebrand (see brand.md) */
+:root {
+    --bg:         #0E1726;
+    --bg-glow:    #1B3A5C;
+    --text:       #FFFFFF;
+    --text-muted: #C3CCD8;
+    --accent:     #5EEAD4;
+    --accent-2:   #93C5FD;
+    --accent-3:   #FCD34D;
+    --font:       'Helvetica Neue', Arial, sans-serif;
+}
+/* THEME END */
+
+/* Derived from the theme. No brand values below this line. */
+:root {
+    --surface: color-mix(in srgb, var(--text) 4%, transparent);
+    --line:    color-mix(in srgb, var(--accent) 22%, transparent);
+    --tint:    color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; overflow: hidden; background: var(--bg); }
+body { font-family: var(--font); color: var(--text); }
+
+/* One slide visible at a time. Showing a slide replays its animations. */
+.slide { display: none; }
+.slide.active { display: block; }
+
+/* 1920x1080 canvas, centered, scaled to fit by the script below */
+.slide-container {
+    position: absolute; left: 50%; top: 50%;
+    width: 1920px; height: 1080px;
+    transform: translate(-50%, -50%) scale(var(--scale, 1));
+    display: flex; flex-direction: column;
+    padding: 64px 100px 72px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 80% 90% at 85% 50%,
+            var(--bg-glow) 0%, transparent 60%),
+        var(--bg);
+}
+.slide-container::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: radial-gradient(circle,
+        color-mix(in srgb, var(--accent) 6%, transparent) 1px,
+        transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+}
+.eyebrow, .main-content, .bottom-bar { position: relative; z-index: 1; }
+
+.eyebrow {
+    font-size: 15px; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--text-muted);
+}
+.main-content {
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: center;
+}
+.accent { color: var(--accent); }
+
+/* Title slide: a second glow */
+.title-slide.slide-container {
+    background:
+        radial-gradient(ellipse 60% 70% at 100% 80%,
+            var(--bg-glow) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 90% at 85% 50%,
+            var(--bg-glow) 0%, transparent 60%),
+        var(--bg);
+}
+.title { font-size: 108px; font-weight: 800; line-height: 1.05; }
+.title > span { display: block; }
+.subtitle {
+    font-size: 26px; line-height: 1.5; color: var(--text-muted);
+    margin-top: 32px; max-width: 900px;
+}
+.divider {
+    width: 56px; height: 4px; border-radius: 2px;
+    background: var(--accent); margin-top: 36px;
+}
+.author { display: flex; align-items: center; gap: 16px; }
+.avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    font-size: 20px; font-weight: 800; color: var(--bg);
+}
+.author-name { font-size: 18px; font-weight: 700; }
+.author-role { font-size: 15px; color: var(--text-muted); }
+
+/* Statement headline */
+.statement { font-size: 96px; font-weight: 800; line-height: 1.05; }
+
+/* Cards */
+.cards { display: flex; gap: 32px; margin-top: 56px; }
+.card {
+    --c: var(--accent);
+    flex: 1; position: relative; overflow: hidden;
+    padding: 36px 40px; border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--c) 20%, transparent);
+    border-top: 3px solid var(--c);
+}
+.card.c2 { --c: var(--accent-2); }
+.card.c3 { --c: var(--accent-3); }
+.card::before {
+    content: attr(data-num);
+    position: absolute; top: -12px; right: 24px;
+    font-size: 120px; font-weight: 900; line-height: 1;
+    color: color-mix(in srgb, var(--c) 6%, transparent);
+}
+.card-label {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--c); margin-bottom: 14px;
+}
+.card-title {
+    font-size: 40px; font-weight: 800; line-height: 1.1;
+    margin-bottom: 16px;
+}
+.card-text { font-size: 20px; line-height: 1.6; color: var(--text-muted); }
+
+/* Dot navigation */
+.slide-dots {
+    position: absolute; right: 48px; top: 50%;
+    transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 18px; z-index: 20;
+}
+.dot {
+    display: block; width: 10px; height: 10px; border-radius: 50%;
+    border: 0; padding: 0; cursor: pointer;
+    background: color-mix(in srgb, var(--text) 22%, transparent);
+    transition: background .2s, transform .2s;
+}
+.dot:hover {
+    background: color-mix(in srgb, var(--accent) 55%, transparent);
+    transform: scale(1.35);
+}
+.dot.active {
+    background: var(--accent);
+    width: 12px; height: 12px; margin-left: -1px;
+}
+
+/* Bottom bar */
+.bottom-bar {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 20px;
+}
+.bottom-right { display: flex; align-items: center; gap: 16px; }
+.nav-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 10px 22px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--line);
+    font: 600 15px var(--font); color: var(--text-muted);
+    text-decoration: none; cursor: pointer; transition: all .2s;
+}
+.nav-btn:hover {
+    background: var(--tint); border-color: var(--accent);
+    color: var(--accent);
+}
+.footer-text { font-size: 12px; color: var(--text-muted); opacity: .5; }
+.slide-num {
+    font-size: 14px; font-weight: 700; letter-spacing: 1px;
+    color: var(--text-muted); opacity: .55;
+}
+
+/* Entrance animations: add a class, set the delay with --d */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: none; }
+}
+.a-fade, .a-up {
+    opacity: 0;
+    animation: fadeIn .6s ease-out var(--d, 0s) forwards;
+}
+.a-up { animation-name: slideUp; animation-duration: .7s; }
+</style>
+</head>
+<body>
+
+<!-- One <section class="slide"> per slide. data-title is the dot tooltip. -->
+
+<section class="slide" data-title="Title">
+    <div class="slide-container title-slide">
+        <div class="eyebrow a-fade" style="--d:.1s">
+            Deck Name &nbsp;&nbsp;|&nbsp;&nbsp; Event &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span data-year></span>
+        </div>
+
+        <div class="main-content">
+            <h1 class="title">
+                <span class="accent a-up" style="--d:.25s">Your big idea</span>
+                <span class="a-up" style="--d:.4s">in two lines.</span>
+            </h1>
+            <p class="subtitle a-fade" style="--d:.6s">
+                One sentence on what the audience will walk away with.
+            </p>
+            <div class="divider a-fade" style="--d:.75s"></div>
+        </div>
+
+        <div class="bottom-bar a-fade" style="--d:1s">
+            <div class="author">
+                <div class="avatar">YN</div>
+                <div>
+                    <div class="author-name">Your Name</div>
+                    <div class="author-role">Your Role</div>
+                </div>
+            </div>
+            <span class="footer-text">
+                &copy; <span data-year></span> Your Company. All rights reserved.
+            </span>
+            <div class="bottom-right">
+                <span class="slide-num"></span>
+                <button class="nav-btn" data-nav="next">Next &#8594;</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-title="Content">
+    <div class="slide-container">
+        <div class="eyebrow a-fade" style="--d:.1s">Section Name</div>
+
+        <div class="main-content">
+            <div class="statement">
+                <span class="accent a-up" style="--d:.25s">The point, short.</span>
+                <br>
+                <span class="a-up" style="--d:.4s">The line that backs it.</span>
+            </div>
+
+            <div class="cards a-fade" style="--d:.7s">
+                <div class="card" data-num="01">
+                    <div class="card-label">01 &mdash; Label</div>
+                    <div class="card-title">First point</div>
+                    <div class="card-text">One or two lines of support.</div>
+                </div>
+                <div class="card c2" data-num="02">
+                    <div class="card-label">02 &mdash; Label</div>
+                    <div class="card-title">Second point</div>
+                    <div class="card-text">One or two lines of support.</div>
+                </div>
+                <div class="card c3" data-num="03">
+                    <div class="card-label">03 &mdash; Label</div>
+                    <div class="card-title">Third point</div>
+                    <div class="card-text">One or two lines of support.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-bar a-fade" style="--d:1s">
+            <button class="nav-btn" data-nav="prev">&#8592; Prev</button>
+            <span class="footer-text">
+                &copy; <span data-year></span> Your Company. All rights reserved.
+            </span>
+            <div class="bottom-right">
+                <span class="slide-num"></span>
+                <button class="nav-btn" data-nav="next">Next &#8594;</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="slide" data-title="Wrap up">
+    <div class="slide-container">
+        <div class="eyebrow a-fade" style="--d:.1s">Wrap up</div>
+
+        <div class="main-content">
+            <div class="statement">
+                <span class="accent a-up" style="--d:.25s">What to remember.</span>
+                <br>
+                <span class="a-up" style="--d:.4s">What to do next.</span>
+            </div>
+        </div>
+
+        <div class="bottom-bar a-fade" style="--d:1s">
+            <button class="nav-btn" data-nav="prev">&#8592; Prev</button>
+            <span class="footer-text">
+                &copy; <span data-year></span> Your Company. All rights reserved.
+            </span>
+            <div class="bottom-right">
+                <span class="slide-num"></span>
+                <button class="nav-btn" data-nav="next">Next &#8594;</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+(function () {
+    // Scale the 1920x1080 canvas to fit any window.
+    function fit() {
+        const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+        document.documentElement.style.setProperty('--scale', s);
+    }
+    addEventListener('resize', fit);
+    fit();
+
+    // Footer year, never hardcoded.
+    document.querySelectorAll('[data-year]').forEach(el => {
+        el.textContent = new Date().getFullYear();
+    });
+
+    // Dots, slide numbers, and buttons are generated from the sections.
+    const slides = [...document.querySelectorAll('.slide')];
+    const pad = n => String(n).padStart(2, '0');
+    let current = 0;
+
+    function goTo(n) {
+        if (n < 0 || n >= slides.length) return;
+        slides[current].classList.remove('active');
+        current = n;
+        slides[current].classList.add('active');
+        history.replaceState(null, '', '#' + (n + 1));
+    }
+
+    slides.forEach((slide, i) => {
+        const nav = document.createElement('nav');
+        nav.className = 'slide-dots';
+        slides.forEach((s, j) => {
+            const dot = document.createElement('button');
+            dot.className = 'dot' + (i === j ? ' active' : '');
+            dot.title = s.dataset.title || '';
+            dot.onclick = () => goTo(j);
+            nav.appendChild(dot);
+        });
+        slide.querySelector('.slide-container').appendChild(nav);
+
+        const num = slide.querySelector('.slide-num');
+        if (num) num.textContent = pad(i + 1) + ' / ' + pad(slides.length);
+
+        const last = i === slides.length - 1;
+        slide.querySelectorAll('[data-nav="prev"]').forEach(b => {
+            b.onclick = () => goTo(i - 1);
+        });
+        slide.querySelectorAll('[data-nav="next"]').forEach(b => {
+            if (last) b.innerHTML = '&#8634; Start';
+            b.onclick = () => goTo(last ? 0 : i + 1);
+        });
+    });
+
+    // Arrow keys, plus PageDown and PageUp for presentation clickers.
+    addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+            goTo(current === slides.length - 1 ? 0 : current + 1);
+        }
+        if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(current - 1);
+    });
+
+    // Open at #N so a refresh keeps your place.
+    const start = parseInt(location.hash.slice(1), 10) - 1;
+    current = start >= 0 && start < slides.length ? start : 0;
+    slides[current].classList.add('active');
+})();
+</script>
+</body>
+</html>

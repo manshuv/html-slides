@@ -1,0 +1,172 @@
+---
+name: html-slides
+description: Build presentation decks in plain HTML, CSS, and JavaScript instead of PowerPoint, in any brand. Use when asked to create, edit, restyle, rebrand, or share a slide deck, talk, or single slide as HTML, or to turn an outline or PowerPoint content into HTML slides. Covers brand theming, the scaled 1920x1080 canvas, layouts, navigation, animation, sharing, hosting, and a pre-delivery checklist.
+---
+
+# HTML Slides
+
+Decks are plain HTML files that open in any browser. No build step, no
+framework, no CDN, no install. Every slide works on its own.
+
+Files in this skill:
+
+- `references/brand-theming.md`: turn any brand into theme tokens
+- `references/components.md`: layouts, type scale, cards, nav, animation
+- `templates/multi-file/`: index page, title slide, content slide
+- `templates/single-file/deck.html`: a whole deck in one file
+
+## Workflow
+
+1. **Brand first.** Look for `brand.md` in the deck folder or project
+   root. If it is missing, follow `references/brand-theming.md` to build
+   one from the user's brand guide, website, or PowerPoint template, or
+   ask for the values. Confirm them before building. No brand given? Use
+   the template defaults and say so.
+2. **Story before styling.** Agree on a slide list first: one line per
+   slide, one idea per slide. Don't design until the list is approved.
+3. **Pick a format** (see Formats). Multi-file is the default.
+4. **Scaffold.** Copy the templates into a new deck folder and paste the
+   brand's theme block over the one in each file.
+5. **Build one slide at a time**, starting from the closest template and
+   the patterns in `references/components.md`.
+6. **Update navigation** whenever slides are added, removed, or moved.
+7. **Verify in a real browser** (see Verify), then run the Checklist.
+
+## Formats
+
+Multi-file (default):
+
+```text
+deck-name/
+  index.html             slide index, the entry point
+  slide_01_title.html
+  slide_02_problem.html
+  slide_03_approach.html
+  assets/                images, fonts (optional)
+```
+
+- Name slides `slide_NN_short_name.html`: zero padded, lowercase,
+  underscores.
+- Need a slide between 04 and 05? Name it `slide_04b_name.html` instead
+  of renumbering every file.
+- Why multi-file: small files are easy to edit one at a time, for people
+  and for AI, and any slide can be linked to directly.
+
+Single-file (`templates/single-file/deck.html`): every slide is a
+`<section class="slide">` in one file. Use it when the deck has to be
+emailed, or opened by someone without access to where it is hosted.
+Navigation is generated from the sections, so nothing needs syncing.
+
+## Rules that matter
+
+These come from real decks. Breaking them is how decks break.
+
+1. **Fixed 1920x1080 canvas, scaled by JS.** Design in px on a 1920x1080
+   canvas and let the scaler in the templates fit it to any screen. Do
+   not use the CSS only `scale(calc(min(100vw / 1920, 100vh / 1080)))`.
+   It divides a length by a number, the result is a length, `scale()`
+   only accepts a number, so the browser drops the rule. The slide then
+   squeezes to the window width and the bottom gets cut off on laptops.
+2. **Every color is a theme token.** Use `var(--accent)` and friends.
+   For tints use `color-mix(in srgb, var(--accent) 12%, transparent)`.
+   Never paste a brand hex or rgba into a component. That is what turns
+   a rebrand into a find and replace across every file.
+3. **The theme block is the only place a brand lives.** It sits between
+   `/* THEME START */` and `/* THEME END */` in every file. To rebrand,
+   swap that block.
+4. **Self-contained.** Inline CSS and JS. No frameworks, bundlers, CDNs,
+   or fonts loaded from the internet. Decks get presented on conference
+   wifi and opened from email attachments. Local files next to the deck
+   (images, a `.woff2` font) are fine for multi-file decks.
+5. **The canvas hides overflow, silently.** `overflow: hidden` keeps the
+   canvas clean, but text that doesn't fit is cut off with no error. Too
+   much content shows up as a missing bottom bar. Always verify.
+6. **Test with the fallback font.** If the brand font isn't installed on
+   the presenting machine, the fallback renders, widths change, and lines
+   break in new places. Ship the font file with the deck, or check every
+   slide with the fallback font.
+7. **Navigation lives in one block.** In multi-file decks the dot list
+   (`.slide-dots`) is the table of contents. The template script derives
+   prev and next, the active dot, the slide number, and the arrow keys
+   from it. Keep that block identical in every slide.
+
+## Content rules
+
+- One idea per slide. The headline states the point.
+- 3 to 5 bullets or cards at most, each 1 to 2 lines. If a line runs
+  long, cut words. Don't shrink the font.
+- Break headline lines at natural pauses: after a comma, before "and",
+  where the thought completes.
+- Two-tone headlines: the first part in the accent color, the rest in
+  the text color, unless the brand says otherwise. Pick one order and
+  never flip it within a deck.
+- No placeholder text in anything that gets presented. For work in
+  progress, show the Draft tag on the index page.
+
+## Editing existing decks
+
+- Don't rename, renumber, or delete slides without asking.
+- Change one slide at a time and verify that slide.
+- After adding or removing a slide, update the `.slide-dots` block in
+  every slide and the cards in `index.html`, then click through the
+  whole deck once.
+
+## Verify
+
+Open the deck in a browser at two window sizes: full screen at 1920x1080
+and a laptop size such as 1440x900. The whole canvas, bottom bar
+included, must be visible and letterboxed, never cropped.
+
+Wait for the animations to finish (about 1.5s), then paste this into the
+browser console. An empty array means nothing spills off the canvas.
+
+```js
+(() => {
+  const c = document.querySelector('.slide.active .slide-container')
+    || document.querySelector('.slide-container');
+  const b = c.getBoundingClientRect();
+  return [...c.querySelectorAll('*')].filter(e => {
+    const r = e.getBoundingClientRect();
+    return r.width && (r.bottom > b.bottom + 1 || r.right > b.right + 1);
+  });
+})()
+```
+
+If a headless browser such as Playwright is available, screenshot every
+slide at both sizes and look at the images before calling the deck done.
+
+## Sharing and hosting
+
+- Locally: open `index.html` directly, or run `python3 -m http.server`
+  in the deck folder and open `http://localhost:8000/`.
+- Hosted: any static host works. On GitHub Pages, publish from the repo
+  root and add an empty `.nojekyll` file so Jekyll leaves files alone.
+- For someone outside your hosting: use the single-file format, with
+  images inlined as SVG or data URIs.
+
+## Checklist
+
+### Brand
+
+- [ ] Every color comes from a theme token, no stray hex values
+- [ ] Brand font set, fallback font checked
+- [ ] Two-tone headline order is the same on every slide
+- [ ] Footer text comes from `brand.md`, year is not hardcoded
+- [ ] Text has strong contrast against the background
+
+### Layout
+
+- [ ] Nothing cut off at 1920x1080 or at laptop size
+- [ ] Bottom bar visible on every slide
+- [ ] Sizes and spacing consistent from slide to slide
+
+### Navigation
+
+- [ ] Arrow keys, buttons, and dots work on every slide
+- [ ] Slide numbers and totals are right
+- [ ] Index lists every slide, in order
+
+### Content
+
+- [ ] One idea per slide, 3 to 5 points at most
+- [ ] No placeholder or duplicate content
