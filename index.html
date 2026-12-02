@@ -42,10 +42,6 @@ blockquote { font-size: 57px; line-height: 1.15; }
 .bar { border-bottom: 1px solid var(--rule); padding-bottom: 18px; margin-bottom: 32px; font: 25px var(--mono); }
 .cmd { color: var(--orange); }
 pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
-.session { background: var(--ink); color: var(--paper); font: 41px/1.45 var(--mono); }
-.session h2 { margin: 35px 0 50px; font: 82px var(--serif); letter-spacing: -2px; }
-.session p { font: inherit; margin: 30px 0; max-width: 1570px; }
-.response { border-left: 4px solid var(--orange); padding-left: 36px; }
 .sample { background: var(--orange); padding: 55px; aspect-ratio: 16/9; display: grid; align-content: center; }
 .sample small { font: 21px var(--mono); }
 .sample h3 { margin-top: 35px; font-size: 80px; line-height: 1; }
@@ -56,23 +52,36 @@ a { color: inherit; text-underline-offset: .15em; }
 nav { position: absolute; bottom: 52px; right: 100px; display: flex; gap: 18px; align-items: center; color: var(--ink); font: 24px var(--mono); }
 nav button { font: 32px var(--sans); color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 50%; width: 70px; height: 70px; cursor: pointer; }
 nav button:disabled { opacity: .35; cursor: default; }
-main:has(.session:not([hidden])) nav { color: var(--paper); }
 
 .brand-mark { position: absolute; top: 64px; right: 112px; width: 142px; height: 82px; fill: currentColor; pointer-events: none; }
 .credit { position: absolute; left: 128px; bottom: 79px; font: italic 24px var(--serif); }
-main:has(.session:not([hidden])) :is(.brand-mark,.credit) { color: var(--orange); }
 .label { font: 28px var(--serif); font-style: italic; }
 .label::after { content: ''; display: inline-block; width: 92px; border-top: 3px solid var(--orange); margin: 0 0 8px 20px; }
 .cover, .share { --rule: var(--ink); }
 .share .label::after { border-color: var(--ink); }
 .window,.sample { outline: 1px dashed var(--orange); outline-offset: -12px; }
 .sample { outline-color: var(--ink); }
-.session .bar { margin-right: 230px; color: var(--orange); }
-.demo-console { min-height: 315px; }
+.terminal-layout { display: grid; grid-template-columns: minmax(0, 1fr) 920px; gap: 76px; align-items: center; margin-top: 94px; }
+.terminal-copy h2 { margin: 22px 0 28px; }
+.terminal-copy p { max-width: 585px; }
+.terminal-window { background: var(--ink); color: var(--paper); border: 1px solid var(--ink);
+  border-radius: 18px; overflow: hidden; box-shadow: 0 22px 46px color-mix(in srgb, var(--ink) 22%, transparent); }
+.terminal-titlebar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  gap: 20px; padding: 22px 30px; border-bottom: 1px solid var(--muted);
+  background: color-mix(in srgb, var(--paper) 9%, var(--ink)); font: 21px var(--mono); }
+.window-lights { display: flex; gap: 10px; }
+.window-lights span { width: 15px; height: 15px; border-radius: 50%; background: var(--orange); }
+.window-lights span:nth-child(2) { opacity: .58; }
+.window-lights span:nth-child(3) { opacity: .28; }
+.demo-console { min-height: 450px; padding: 38px; }
+.demo-console p { margin-bottom: 24px; font: 29px/1.45 var(--mono); }
+.demo-console .terminal-context { color: var(--rule); font-size: 23px; margin-bottom: 36px; }
+.demo-console .response { border-left: 3px solid var(--orange); padding-left: 22px; }
+.demo-console .detail { color: var(--rule); font-size: 24px; }
 #cursor,.spinner { color: var(--orange); }
 .spinner { display: inline-block; animation: spin 1.2s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
-#replay { color: var(--paper); background: transparent; border: 1px solid var(--rule); padding: 14px 24px; font: 26px var(--mono); cursor: pointer; }
+#replay { margin-top: 36px; color: var(--ink); background: transparent; border: 1px solid var(--rule); padding: 14px 24px; font: 26px var(--mono); cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
 </style>
 </head>
@@ -91,14 +100,27 @@ main:has(.session:not([hidden])) :is(.brand-mark,.credit) { color: var(--orange)
   ~/.claude/skills/html-slides</pre></div>
 <p style="margin-top:28px">Start Claude Code in your project. Give it the brief and ask it to use the html-slides skill.</p></div></div>
 </section>
-<section id="terminal" class="session" hidden><div class="bar">Terminal · Claude Code · example session</div>
-<h2>One slide becomes a workshop</h2>
-<div class="demo-console">
-  <p><span class="cmd">❯</span> <span id="typed"></span><span id="cursor" aria-hidden="true">▍</span></p>
-  <p id="working" hidden><span class="spinner" aria-hidden="true">✳</span> Building your presentation…</p>
-  <p id="result" class="response" hidden>Created index.html<br>Five slides ready to present.</p>
+<section id="terminal" hidden>
+<div class="terminal-layout">
+  <div class="terminal-copy">
+    <div class="label">The first draft</div>
+    <h2>Ask for a presentation</h2>
+    <p>Start with a plain-language request. The agent turns it into a deck you can open in your browser.</p>
+    <button id="replay" type="button">↻ Replay demo</button>
+  </div>
+  <div class="terminal-window" aria-label="Example terminal session">
+    <div class="terminal-titlebar">
+      <span class="window-lights" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span>workshop — Claude Code</span>
+    </div>
+    <div class="demo-console">
+      <p class="terminal-context">~/html-slides</p>
+      <p><span class="cmd">❯</span> <span id="typed"></span><span id="cursor" aria-hidden="true">▍</span></p>
+      <p id="working" hidden><span class="spinner" aria-hidden="true">✳</span> <span id="progress"></span></p>
+      <p id="result" class="response" hidden><span class="cmd">✓</span> Created index.html<br><span class="detail">Five slides ready to present.</span></p>
+    </div>
+  </div>
 </div>
-<button id="replay" type="button">↻ Replay demo</button>
 </section>
 <section id="revision" hidden><div class="label">The revision</div>
 <h2>Make one change you can see</h2>
@@ -123,6 +145,7 @@ const next = document.getElementById('next');
 const typed = document.getElementById('typed');
 const cursor = document.getElementById('cursor');
 const working = document.getElementById('working');
+const progress = document.getElementById('progress');
 const result = document.getElementById('result');
 const promptText = 'Make a presentation for me.';
 let demoTimer;
@@ -143,11 +166,18 @@ function playDemo() {
     }
     demoTimer = setTimeout(() => {
       cursor.hidden = true;
+      const steps = ['Outlining five slides…', 'Applying the Hermès theme…', 'Writing index.html…'];
       working.hidden = false;
-      demoTimer = setTimeout(() => {
-        working.hidden = true;
-        result.hidden = false;
-      }, 3600);
+      function showStep(index) {
+        if (index === steps.length) {
+          working.hidden = true;
+          result.hidden = false;
+          return;
+        }
+        progress.textContent = steps[index];
+        demoTimer = setTimeout(() => showStep(index + 1), 1200);
+      }
+      showStep(0);
     }, 450);
   }
   demoTimer = setTimeout(typeNext, 550);
