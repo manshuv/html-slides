@@ -135,6 +135,15 @@ browser console. An empty array means nothing spills off the canvas.
 If a headless browser such as Playwright is available, screenshot every
 slide at both sizes and look at the images before calling the deck done.
 
+## Publish command
+
+When invoked as `/html-slides publish <deck-path>` or asked to publish and share a deck, use the named deck as the existing presentation. Accept a slide title or fragment as an optional deep-link target.
+
+1. Resolve the deck entry file, its assets, and the destination GitHub repository from the request and Git remote. Check which files are already committed. Commit and push the requested changes, preserving unrelated work.
+2. Check the repository’s Pages settings. Use the existing publishing branch, folder, or deployment workflow. For a new Pages site, select a branch and source folder containing the intended public files. If this would expose unrelated private material, use a dedicated publication folder or ask for the destination.
+3. Wait for the deployment containing the deck to succeed. Resolve the site’s actual Pages URL (including a custom domain if configured) and append the entry file’s path relative to the published folder. For an index.html, the directory URL also works.
+4. Open the resulting URL as a viewer. Verify that it renders the expected deck, that navigation works, and that a requested slide link opens at that slide after reload. For single-file decks use their actual hash convention; for multi-file decks use the slide file URL. Return the verified presentation link. Report any deployment or access blocker if the URL is unavailable.
+
 ## Sharing and hosting
 
 - Locally: open `index.html` directly, or run `python3 -m http.server`

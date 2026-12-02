@@ -6,6 +6,20 @@ learned building real decks this way: a scaled 1920x1080 canvas, theme
 tokens, layouts, navigation, animation, and a checklist that catches the
 usual mistakes.
 
+## Open the workshop
+
+[Present the five-slide workshop](https://manshuv.github.io/html-slides/) · [Jump to the terminal example](https://manshuv.github.io/html-slides/#terminal)
+
+Use the arrows to advance. Copy the address of any slide to share it directly.
+
+With the skill installed in Claude Code, publish your own deck with:
+
+```text
+/html-slides publish index.html to GitHub Pages and give me the presentation link.
+```
+
+The command uses the project’s GitHub repo and checks the live presentation after deployment.
+
 ## Try the single-slide example
 
 ![Hermès-inspired slide showing the prompt and three steps for making an HTML slide with AI](examples/hermes/preview.png)

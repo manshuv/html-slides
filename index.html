@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The HTML slide workshop · Manshu Verma</title>
+<style>
+/* THEME START */
+:root {
+  --paper: #faf4e9;
+  --ink: #32251c;
+  --orange: #ef823d;
+  --rule: #baaa98;
+  --muted: #635346;
+  --serif: Baskerville, Georgia, serif;
+  --sans: 'Helvetica Neue', Arial, sans-serif;
+  --mono: Menlo, Consolas, monospace;
+}
+/* THEME END */
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--ink); font-family: var(--sans); }
+main { width: 1920px; height: 1080px; position: fixed; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale, 1)); background: var(--paper); }
+section { position: absolute; inset: 0; padding: 100px 128px 160px; }
+section[hidden] { display: none; }
+h1, h2, h3, blockquote, p { margin: 0; }
+h1, h2, h3, blockquote { font-family: var(--serif); font-weight: 400; }
+h1 { font-size: 160px; line-height: .96; letter-spacing: -6px; }
+h2 { font-size: 100px; line-height: 1.05; letter-spacing: -3px; margin: 54px 0 44px; }
+h3 { font-size: 52px; }
+p { font-size: 38px; line-height: 1.4; }
+.label { font: 24px var(--mono); }
+.cover { background: var(--orange); border: 22px solid var(--ink); }
+.cover::before { content: ''; position: absolute; inset: 18px; border: 2px dashed var(--ink); pointer-events: none; }
+.cover article { margin: 75px auto 0; width: 1240px; text-align: center; }
+.cover p { font: italic 52px/1.2 var(--serif); margin: 50px auto 0; max-width: 960px; }
+.byline { display: inline-block; margin-top: 75px; padding-top: 22px; border-top: 1px solid; font-size: 29px; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: center; }
+.brief { padding: 50px 0; border-block: 1px solid var(--rule); }
+blockquote { font-size: 57px; line-height: 1.15; }
+.window { background: var(--ink); color: var(--paper); padding: 42px; font: 31px/1.5 var(--mono); }
+.bar { border-bottom: 1px solid var(--rule); padding-bottom: 18px; margin-bottom: 32px; font: 25px var(--mono); }
+.cmd { color: var(--orange); }
+pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.session { background: var(--ink); color: var(--paper); font: 41px/1.45 var(--mono); }
+.session h2 { margin: 35px 0 50px; font: 66px var(--mono); letter-spacing: -2px; }
+.session p { font: inherit; margin: 30px 0; max-width: 1570px; }
+.response { border-left: 4px solid var(--orange); padding-left: 36px; }
+.sample { background: var(--orange); padding: 55px; aspect-ratio: 16/9; display: grid; align-content: center; }
+.sample small { font: 21px var(--mono); }
+.sample h3 { margin-top: 35px; font-size: 80px; line-height: 1; }
+.edit p { margin-top: 26px; }
+.share { background: var(--orange); }
+.share blockquote { border-block: 1px solid; padding: 48px 0; margin-bottom: 35px; font-size: 61px; }
+a { color: inherit; text-underline-offset: .15em; }
+nav { position: absolute; bottom: 52px; right: 100px; display: flex; gap: 18px; align-items: center; color: var(--ink); font: 24px var(--mono); }
+nav button { font: 32px var(--sans); color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 50%; width: 70px; height: 70px; cursor: pointer; }
+nav button:disabled { opacity: .35; cursor: default; }
+main:has(.session:not([hidden])) nav { color: var(--paper); }
+</style>
+</head>
+<body>
+<main>
+<section class="cover" id="cover"><article>
+<h1>The HTML slide<br>workshop</h1>
+<p>Build a presentation with Claude and share it with a single link.</p>
+<div class="byline">Manshu Verma</div>
+</article></section>
+<section id="brief" hidden><div class="label">The brief</div>
+<h2>Give Claude a first slide to make</h2>
+<div class="split"><div class="brief"><blockquote>“Make a title slide for my workshop on building presentations with AI. Use warm orange, cream paper and serif type. Sign it Manshu Verma.”</blockquote></div>
+<div><div class="window"><div class="bar">Terminal · one-time setup</div><pre><span class="cmd">$</span> git clone \
+  https://github.com/manshuv/html-slides.git \
+  ~/.claude/skills/html-slides</pre></div>
+<p style="margin-top:28px">Start Claude Code in your project. Give it the brief and ask it to use the html-slides skill.</p></div></div>
+</section>
+<section id="terminal" class="session" hidden><div class="bar">Terminal · Claude Code · example session</div>
+<h2>One slide becomes a workshop</h2>
+<p><span class="cmd">❯</span> /html-slides Expand my title slide into five. Show the brief, a terminal session, a revision and the sharing command. Keep it in one HTML file.</p>
+<p class="response">Write index.html<br>Five slides with arrow-key navigation.</p>
+<p><span class="cmd">❯</span> Give the terminal slide a dark background. Keep the orange accent.</p>
+</section>
+<section id="revision" hidden><div class="label">The revision</div>
+<h2>Make one change you can see</h2>
+<div class="split"><div class="edit"><blockquote>“Shorten the cover title to four words. Keep my subtitle and byline.”</blockquote>
+<p>Refresh the deck and check the cover at laptop size. Use the arrow keys to run through all five slides.</p></div>
+<div class="sample"><small>Revised cover title</small><h3>The HTML<br>slide workshop</h3></div></div>
+</section>
+<section class="share" id="share" hidden><div class="label">Publishing</div>
+<h2>Give the audience a link</h2>
+<blockquote>“/html-slides publish index.html to GitHub Pages and give me the presentation link.”</blockquote>
+<p>Open <a href="https://manshuv.github.io/html-slides/">the presentation</a> or jump to <a href="#terminal">the terminal slide</a>.<br>To share a particular slide, copy the address while viewing it.</p>
+</section>
+<nav aria-label="Slide navigation"><button id="prev" aria-label="Previous slide">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="Next slide">→</button></nav>
+</main>
+<script>
+const slides = [...document.querySelectorAll('section')];
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+let current = 0;
+function render() {
+  current = Math.max(0, slides.findIndex(slide => slide.id === location.hash.slice(1)));
+  slides.forEach((slide, index) => { slide.hidden = index !== current; });
+  prev.disabled = current === 0;
+  next.disabled = current === slides.length - 1;
+  document.getElementById('count').textContent = (current + 1) + ' / ' + slides.length;
+}
+function move(offset) {
+  const slide = slides[current + offset];
+  if (slide) location.hash = slide.id;
+}
+function fit() {
+  document.documentElement.style.setProperty('--scale', Math.min(innerWidth / 1920, innerHeight / 1080));
+}
+prev.onclick = () => move(-1);
+next.onclick = () => move(1);
+addEventListener('keydown', event => {
+  if (event.altKey || event.metaKey || event.ctrlKey) return;
+  if (['ArrowRight', 'PageDown', 'ArrowLeft', 'PageUp'].includes(event.key)) {
+    event.preventDefault();
+    move(['ArrowRight', 'PageDown'].includes(event.key) ? 1 : -1);
+  }
+});
+addEventListener('resize', fit);
+addEventListener('hashchange', render);
+fit();
+render();
+</script>
+</body>
+</html>
